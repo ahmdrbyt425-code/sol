@@ -32,6 +32,18 @@ export function getWallet() {
   return Keypair.fromSecretKey(secret);
 }
 
+export async function getQuote({ inputMint, outputMint, amount, slippageBps }) {
+  const params = new URLSearchParams({
+    inputMint,
+    outputMint,
+    amount: String(amount),
+    swapMode: "ExactIn",
+    slippageBps: String(slippageBps)
+  });
+  // No taker is supplied: Jupiter returns a quote without building a transaction.
+  return request(`/swap/v2/order?${params.toString()}`);
+}
+
 export async function getOrder({ inputMint, outputMint, amount, slippageBps }) {
   const wallet = getWallet();
   const params = new URLSearchParams({
@@ -42,7 +54,7 @@ export async function getOrder({ inputMint, outputMint, amount, slippageBps }) {
     swapMode: "ExactIn",
     slippageBps: String(slippageBps),
     // Explicitly request v0 while this implementation uses web3.js v1.
-    // Upgrade to a v1-capable signing SDK before requesting transaction v1.
+    // Upgrade to a v1-capable SDK before requesting transaction v1.
     maxSupportedTransactionVersion: "0"
   });
   return request(`/swap/v2/order?${params.toString()}`);
