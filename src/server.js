@@ -28,7 +28,7 @@ function validateSwap(body) {
   if (!SOL_USDC.has(`${inputMint}:${outputMint}`)) {
     throw new Error("Only the configured SOL/USDC pair is enabled in this initial build");
   }
-  if (!/^\\d+$/.test(String(amount ?? "")) || BigInt(amount) <= 0n) {
+  if (!/^\d+$/.test(String(amount ?? "")) || BigInt(amount) <= 0n) {
     throw new Error("amount must be a positive integer in the input token's smallest unit");
   }
   if (BigInt(amount) > config.maxSwapInputAmount) {
