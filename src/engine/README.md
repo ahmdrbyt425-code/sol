@@ -18,3 +18,10 @@ Add automated tests with mocked Jupiter responses, validate quote response
 schemas against the live API, model network/priority fees and price impact,
 persist signals and fills, add per-wallet exposure limits and kill switches,
 and perform a funded low-value test only after explicit owner approval.
+
+
+## Validation
+
+Run `npm run check` and `npm test`. GitHub Actions runs both on pushes to
+the integration branch and on pull requests targeting main. The current unit
+tests cover the PingPong signal boundaries and invalid price rejection.
