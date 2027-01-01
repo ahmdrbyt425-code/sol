@@ -7,7 +7,8 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
-    "check": "node --check src/server.js && node --check src/jupiter.js && node --check src/config.js && node --check src/engine/arb-adapter.js && node --check src/engine/five-bot-engine.js"
+    "check": "node --check src/server.js && node --check src/jupiter.js && node --check src/config.js && node --check src/engine/arb-adapter.js && node --check src/engine/five-bot-engine.js",
+    "test": "node --test"
   },
   "engines": {
     "node": ">=22"
