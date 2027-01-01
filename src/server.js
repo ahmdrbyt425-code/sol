@@ -1,7 +1,7 @@
 import express from "express";
 import helmet from "helmet";
 import { config, liveTradingReadiness } from "./config.js";
-import { getOrder, signAndExecute, getWallet } from "./jupiter.js";
+import { getQuote, getOrder, signAndExecute, getWallet } from "./jupiter.js";
 
 const app = express();
 app.use(helmet());
@@ -62,10 +62,8 @@ app.get("/api/wallet", requireAdmin, (_req, res) => {
 app.post("/api/swap/quote", requireAdmin, async (req, res) => {
   try {
     const params = validateSwap(req.body);
-    const order = await getOrder(params);
-    // Never return the serialized transaction to the browser.
-    const { transaction, ...safeOrder } = order;
-    res.json({ mode: "quote_only", order: safeOrder });
+    const quote = await getQuote(params);
+    res.json({ mode: "quote_only", quote });
   } catch (error) {
     res.status(400).json({ error: error.message, details: error.details });
   }
