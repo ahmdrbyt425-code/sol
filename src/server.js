@@ -63,7 +63,7 @@ app.get("/api/wallet", requireAdmin, (_req, res) => {
 app.post("/api/engine/analyze", requireAdmin, async (req, res) => {
   try {
     const { solAmountLamports, prices, slippageBps = 30 } = req.body ?? {};
-    if (!/^\\d+$/.test(String(solAmountLamports ?? "")) || BigInt(solAmountLamports) <= 0n) {
+    if (!/^\d+$/.test(String(solAmountLamports ?? "")) || BigInt(solAmountLamports) <= 0n) {
       throw new Error("solAmountLamports must be a positive integer in lamports");
     }
     if (BigInt(solAmountLamports) > config.maxSwapInputAmount) {
