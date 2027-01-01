@@ -320,3 +320,21 @@ npm start
 ```
 
 لا تضع قيماً حقيقية للمفاتيح في GitHub. ابدأ بإعدادات المحاكاة الافتراضية، ولا تفعّل التنفيذ الحقيقي قبل اكتمال الاختبارات والمراجعة.
+
+
+## ARB-inspired five-bot analysis engine
+
+The branch `feature/arb-engine-integration` adds an analysis-only adapter inspired
+by ARBProtocol's Arbitrage and PingPong strategy concepts. It uses the existing
+Jupiter Swap API v2 integration, not the upstream deprecated Jupiter V4 SDK.
+
+A protected endpoint is available on this branch:
+
+- `POST /api/engine/analyze`
+- Requires `x-admin-token`.
+- Body fields: `solAmountLamports`, `prices.previous`, `prices.current`,
+  `prices.reference`, and optional `slippageBps`.
+- Returns five independent analysis results. It never signs or submits trades.
+
+This work is in a draft pull request and has not been merged or deployed.
+Live execution remains governed by the existing safety gates.

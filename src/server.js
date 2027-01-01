@@ -2,6 +2,7 @@ import express from "express";
 import helmet from "helmet";
 import { config, liveTradingReadiness } from "./config.js";
 import { getQuote, getOrder, signAndExecute, getWallet } from "./jupiter.js";
+import { analyzeWithFiveBots } from "./engine/five-bot-engine.js";
 
 const app = express();
 app.use(helmet());
@@ -56,6 +57,22 @@ app.get("/api/wallet", requireAdmin, (_req, res) => {
     res.json({ configured: true, publicKey: wallet.publicKey.toBase58() });
   } catch (error) {
     res.status(503).json({ configured: false, error: error.message });
+  }
+});
+
+app.post("/api/engine/analyze", requireAdmin, async (req, res) => {
+  try {
+    const { solAmountLamports, prices, slippageBps = 30 } = req.body ?? {};
+    if (!/^\d+$/.test(String(solAmountLamports ?? "")) || BigInt(solAmountLamports) <= 0n) {
+      throw new Error("solAmountLamports must be a positive integer in lamports");
+    }
+    if (BigInt(solAmountLamports) > config.maxSwapInputAmount) {
+      throw new Error("Analysis amount exceeds MAX_SWAP_INPUT_AMOUNT");
+    }
+    const analysis = await analyzeWithFiveBots({ solAmountLamports, prices, slippageBps });
+    res.json(analysis);
+  } catch (error) {
+    res.status(400).json({ error: error.message, details: error.details });
   }
 });
 
