@@ -1,0 +1,22 @@
+{
+  "name": "sol-trading-platform",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Solana trading platform with Jupiter Swap API v2, risk controls and a web dashboard.",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "check": "node --check src/server.js && node --check src/jupiter.js && node --check src/config.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@solana/web3.js": "^1.98.4",
+    "bs58": "^6.0.0",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "helmet": "^8.1.0"
+  }
+}
