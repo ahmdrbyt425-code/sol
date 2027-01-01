@@ -38,6 +38,7 @@ export async function getSolUsdcRoundTrip({ solAmountLamports, slippageBps = 30 
     estimatedDeltaLamports: delta.toString(),
     estimatedReturnBps: Number((delta * 10_000n) / input),
     profitableBeforeNetworkCosts: delta > 0n,
+    networkAndPriorityFeesIncluded: false,
     quotes: { forward, reverse }
   };
 }
