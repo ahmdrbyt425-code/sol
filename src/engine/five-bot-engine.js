@@ -27,10 +27,14 @@ const workers = [
   }},
   { id: "route-risk", run: ({ roundTrip }) => ({
     strategy: "route_risk",
-    signal: roundTrip.quotes.forward?.routePlan?.length && roundTrip.quotes.reverse?.routePlan?.length
-      ? "ROUTES_PRESENT" : "ROUTE_DATA_INCOMPLETE",
-    forwardHops: roundTrip.quotes.forward?.routePlan?.length ?? null,
-    reverseHops: roundTrip.quotes.reverse?.routePlan?.length ?? null,
+    signal: roundTrip.quotes.forward?.router && roundTrip.quotes.reverse?.router
+      ? "ROUTERS_IDENTIFIED" : "ROUTER_DATA_INCOMPLETE",
+    forwardRouter: roundTrip.quotes.forward?.router ?? null,
+    reverseRouter: roundTrip.quotes.reverse?.router ?? null,
+    forwardFeeBps: roundTrip.quotes.forward?.feeBps ?? null,
+    reverseFeeBps: roundTrip.quotes.reverse?.feeBps ?? null,
+    forwardPriceImpactPct: roundTrip.quotes.forward?.priceImpactPct ?? null,
+    reversePriceImpactPct: roundTrip.quotes.reverse?.priceImpactPct ?? null,
     executionAllowed: false
   })}
 ];
